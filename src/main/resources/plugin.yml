@@ -1,0 +1,30 @@
+name: CustomDisc
+version: '${version}'
+main: dev.customdisc.CustomDiscPlugin
+api-version: '26.3'
+description: Custom YouTube music discs, positional jukebox audio and a craftable MP3 player.
+authors: [CustomDisc]
+commands:
+  customdisc:
+    description: Create and manage custom discs
+    usage: /<command> <create|give|list|status|clearcache|reload>
+    aliases: [cdisc]
+permissions:
+  customdisc.create:
+    description: Create custom discs from YouTube links
+    default: op
+  customdisc.give:
+    description: Give MP3 players and blank discs
+    default: op
+  customdisc.admin:
+    description: List, status, clear cache and reload
+    default: op
+  customdisc.bypass:
+    description: Skip download cooldown and blank-disc requirement
+    default: op
+  customdisc.mp3:
+    description: Use the MP3 player
+    default: true
+  customdisc.mp3.download:
+    description: Paste YouTube links into the MP3 player
+    default: true

@@ -1,0 +1,40 @@
+# CustomDisc configuration
+
+tools:
+  # Executable names or absolute paths. Must be installed on the server machine.
+  yt-dlp: "yt-dlp"
+  ffmpeg: "ffmpeg"
+  # Extra yt-dlp arguments, e.g. ["--cookies", "/srv/mc/cookies.txt"]
+  yt-dlp-extra-args: []
+
+audio:
+  max-duration-seconds: 900      # longer videos are rejected
+  max-file-size-mb: 100          # download size cap
+  ogg-quality: 3                 # libvorbis -q:a (0 smallest .. 10 best). Output is mono.
+  max-concurrent-downloads: 2    # needs a restart to change
+  download-timeout-seconds: 300
+  download-cooldown-seconds: 30  # per player, only for NEW (uncached) songs
+
+resource-pack:
+  enabled: true
+  # Built-in web server that hands the resource packs to clients.
+  bind-address: "0.0.0.0"
+  port: 8765
+  # REQUIRED: the address players can reach, no trailing slash. Example: "http://203.0.113.5:8765"
+  public-url: ""
+  force-base-pack: false         # kick players who decline the textures pack
+  prompt: "CustomDisc textures and music"
+  # pack_format written to pack.mcmeta. A mismatch only causes a harmless warning.
+  pack-format: 75
+
+jukebox:
+  range: 48                      # blocks; also scales the sound volume (range = 16 x volume)
+  loop: false
+  require-blank-disc: false      # /customdisc create consumes a Blank Disc held in hand
+
+mp3:
+  volume: 1.0
+
+hud:
+  enabled: true
+  seconds: 6                     # how long the now-playing text stays before fading out
